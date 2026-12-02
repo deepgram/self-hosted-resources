@@ -572,6 +572,6 @@ If you encounter issues while deploying or using Deepgram, consider the followin
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | Deepgram Self-Hosted | <self.hosted@deepgram.com> |  |
