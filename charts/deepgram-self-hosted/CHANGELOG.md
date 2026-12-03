@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+### Added
+
+- Added `engine.modelManager.volumes.aws.efs.storageAnnotations` and `engine.modelManager.volumes.aws.efs.jobAnnotations`. `storageAnnotations` are added to the EFS StorageClass, PersistentVolume, and PersistentVolumeClaim. `jobAnnotations` are added to the model download Job's Helm hook annotations and override them when a key matches. Both default to empty, so existing deployments are unaffected.
+- Added the `10-aws-argocd.values.yaml` sample for deploying with Argo CD. Argo CD runs the model download Job's Helm `post-install`/`post-upgrade` hook as a PostSync hook, after workloads are healthy, so on an empty volume Engine can wait on models that are never downloaded. The sample uses these annotations to make the Job an Argo CD Sync hook and orders storage, the download Job, and workloads with sync waves.
+
 ## [0.50.0] - 2026-12-01
 
 ### Added
