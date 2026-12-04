@@ -151,7 +151,7 @@ fluxTts:
   # taggerUuid: ""
 
   # The widest batch the tagger will assemble. Engine defaults to 8; setting it to
-  # `maxBatchSize` is a reasonable starting point. Only used with `taggerUuid`.
+  # `maxBatchSize` is a reasonable starting point. Only used when `taggerUuid` is set.
   # taggerMaxBatchSize: 8
 
   # There is no safe default: the correct value differs substantially between GPUs,
