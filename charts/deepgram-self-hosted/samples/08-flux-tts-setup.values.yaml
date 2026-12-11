@@ -5,7 +5,10 @@
 #
 # Request the Flux TTS model from your Deepgram Account Representative. Engine
 # `release-261201` or later loads the newest watermarker model delivered with it, so
-# you do not set a watermarker UUID.
+# you do not set a watermarker UUID. If you already run Flux TTS, download the new
+# watermarker model file (`watermarker.<uuid>.dgv2`) into your models volume BEFORE
+# upgrading Engine: the watermarker you have now cannot be loaded by that release, and
+# Engine fails at startup without a loadable one.
 #
 # Usage:
 #   1. Set `fluxTts.maxBatchSize` below. It ships as 0 and the chart refuses to
