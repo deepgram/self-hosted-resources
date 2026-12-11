@@ -323,6 +323,8 @@ If you encounter issues while deploying or using Deepgram, consider the followin
 | api.server.host | string | `"0.0.0.0"` | host is the IP address to listen on. You will want to listen on all interfaces to interact with other pods in the cluster. |
 | api.server.port | int | `8080` | port to listen on. |
 | api.server.requestTimeout | string | `nil` | requestTimeout is the end-to-end limit on a pre-recorded (`/v1/listen`) request without a callback, after which the API returns 504. It is also the timeout on each attempt of a pre-recorded transcription or text intelligence request the API sends to an Engine. Streaming and non-callback TTS requests are not affected. Leave empty to use the API default of "3600s". Raise it for very long pre-recorded audio. The value should be a humantime duration. |
+| api.server.sanitizeCallbacks | bool | `nil` | sanitizeCallbacks makes the API call back only to public addresses; any other callback URL gets a 400. Set false to allow your own network. Leave empty for the API default: true (false up to release-261201). |
+| api.server.sanitizeDownloads | bool | `nil` | sanitizeDownloads applies the same rule to `{"url": ...}` request bodies and each redirect they follow. Leave empty for the API default: true (false up to release-261201). |
 | api.service | object | `` | Service configuration for the API external service |
 | api.service.annotations | object | `` | Additional annotations to add to the service when type is LoadBalancer |
 | api.service.externalTrafficPolicy | string | `` | External traffic policy for LoadBalancer service. Options: Cluster, Local Only applies when service type is LoadBalancer |
