@@ -47,6 +47,12 @@ data:
       {{- with .Values.api.server.callbackRequestTimeout }}
       callback_request_timeout = "{{ . }}"
       {{- end }}
+      {{- if kindIs "bool" .Values.api.server.sanitizeCallbacks }}
+      sanitize_callbacks = {{ .Values.api.server.sanitizeCallbacks }}
+      {{- end }}
+      {{- if kindIs "bool" .Values.api.server.sanitizeDownloads }}
+      sanitize_downloads = {{ .Values.api.server.sanitizeDownloads }}
+      {{- end }}
 
     [resolver]
       {{- if .Values.api.resolver.nameservers }}

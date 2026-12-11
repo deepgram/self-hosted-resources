@@ -436,6 +436,18 @@ api:
     # only this value won't help long recordings; raise `requestTimeout`, which this
     # follows when left empty. The value should be a humantime duration.
     callbackRequestTimeout:
+    # -- (bool) sanitizeCallbacks makes the API connect to a callback URL only at a
+    # public address. With it on, a callback URL that points to a private, loopback,
+    # or link-local address, or to a name that resolves to one or does not resolve,
+    # gets a 400. Set it to false to allow callbacks to your own network. Leave empty
+    # to use the API default: true, or false in releases up to release-261201.
+    sanitizeCallbacks:
+    # -- (bool) sanitizeDownloads makes the API fetch media or text from a
+    # `{"url": ...}` request body only at a public address, with the same rules as
+    # `sanitizeCallbacks`. Each redirect target is checked too. Set it to false to
+    # allow fetches from your own network. Leave empty to use the API default: true,
+    # or false in releases up to release-261201.
+    sanitizeDownloads:
 
   # -- Specify custom DNS resolution options.
   # @default -- ``

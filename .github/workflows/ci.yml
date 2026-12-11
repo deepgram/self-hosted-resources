@@ -58,6 +58,7 @@ jobs:
           render renders "fips disabled"         $SECRET $VOL --set global.fips.enabled=false
           render renders "fips with billing"     $SECRET $VOL --set global.fips.enabled=true $FIPS_TAGS $BILLING --set billing.image.tag=release-260812-fips
           render renders "api request timeouts"  $SECRET $VOL --set api.server.requestTimeout=2h --set api.server.callbackRequestTimeout=90m
+          render renders "api url checks off"    $SECRET $VOL --set api.server.sanitizeCallbacks=false --set api.server.sanitizeDownloads=false
           render renders "azure files volume"    $SECRET --set engine.modelManager.volumes.azure.files.enabled=true --set 'engine.modelManager.volumes.azure.files.storageClass.mountOptions={nconnect=4}'
           render renders "azure files existing storage class" $SECRET --set engine.modelManager.volumes.azure.files.enabled=true --set engine.modelManager.volumes.azure.files.storageClass.create=false --set engine.modelManager.volumes.azure.files.storageClass.name=azurefile-csi-premium
 
