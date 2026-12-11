@@ -4,7 +4,16 @@ All notable changes to this Helm chart will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
+## [0.51.0] - 2026-12-09
+
+### Upgrade Required
+
+- **Existing Aura-1, Aura-2, and Flux TTS deployments need the new watermarker model file before upgrading to `release-261201`.** Engine `release-261201` loads the newest watermarker model on the models volume, and ignores `watermarker_uuid`. It loads only the new single-file watermarker package, so the watermarker you already have is not enough. The previously delivered Flux TTS watermarker `2c4e7068-5d1d-4425-a207-b2f221fabe79` uses an older embedder format (`.pt`) that this release cannot load. Engine also now watermarks Aura-1 and Aura-2, so they need a watermarker too. With `fluxTts.enabled: true`, `aura2` configured, or Aura-1 in use, and no loadable new watermarker file on the volume, the Engine pod fails at startup and crash-loops. Download the new watermarker model files (`watermarker.<uuid>.dgv2` for Flux TTS, `watermarker.<uuid>.dg` for Aura-1 and Aura-2) into your models volume before you change the image tag, using the model links from your Deepgram Account Representative. Keep the old file in place if you might roll back to an earlier release. Deployments that do not use TTS are unaffected. No chart values change.
+
+### Changed
+
+- `fluxTts.watermarkerUuid` is deprecated and no longer required. Engine `release-261201` or later loads the newest watermarker model delivered with the Flux TTS model bundle, ignores `watermarker_uuid`, and logs a warning if it is set. The chart no longer fails at render time when `fluxTts.enabled` is `true` and the value is empty, and it renders `watermarker_uuid` only when the value is set. Remove `fluxTts.watermarkerUuid` from your values when you upgrade to `release-261201` or later. If you run an Engine release before `release-261201`, keep it set: those releases still require the watermarker UUID.
+- Removed the stale watermarker model UUID pin `2c4e7068-5d1d-4425-a207-b2f221fabe79` from `samples/08-flux-tts-setup.values.yaml` and the `engine.flux-tts.toml` config variants. The sample now requires `release-261201` or later.
 
 ### Added
 
@@ -639,7 +648,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Initial implementation of the Helm chart.
 
-[unreleased]: https://github.com/deepgram/self-hosted-resources/compare/deepgram-self-hosted-0.50.0...HEAD
+[unreleased]: https://github.com/deepgram/self-hosted-resources/compare/deepgram-self-hosted-0.51.0...HEAD
+[0.51.0]: https://github.com/deepgram/self-hosted-resources/compare/deepgram-self-hosted-0.50.0...deepgram-self-hosted-0.51.0
 [0.50.0]: https://github.com/deepgram/self-hosted-resources/compare/deepgram-self-hosted-0.49.0...deepgram-self-hosted-0.50.0
 [0.49.0]: https://github.com/deepgram/self-hosted-resources/compare/deepgram-self-hosted-0.48.0...deepgram-self-hosted-0.49.0
 [0.48.0]: https://github.com/deepgram/self-hosted-resources/compare/deepgram-self-hosted-0.47.0...deepgram-self-hosted-0.48.0
