@@ -67,7 +67,8 @@ jobs:
           echo "Upgrade from an older chart (--reuse-values):"
           render renders "newer keys absent"     $SECRET $VOL \
             --set global.fips=null --set fluxTts=null \
-            --set api.features.speakV2=null --set api.features.speakV2Streaming=null
+            --set api.features.speakV2=null --set api.features.speakV2Streaming=null \
+            --set engine.features.increasedContextForStreamingNer=null
           render renders "azure files key absent" $SECRET $VOL --set engine.modelManager.volumes.azure=null
           render renders "efs annotation keys absent" -f $CHART/samples/01-basic-setup-aws.values.yaml --set engine.modelManager.volumes.aws.efs.storageAnnotations=null --set engine.modelManager.volumes.aws.efs.jobAnnotations=null
 

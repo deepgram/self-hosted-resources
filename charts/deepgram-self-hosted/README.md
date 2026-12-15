@@ -406,6 +406,7 @@ If you encounter issues while deploying or using Deepgram, consider the followin
 | engine.containerSecurityContext | object | `{}` | [Container-level security context](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/#set-the-security-context-for-a-container) for Engine containers. |
 | engine.customToml | string | `nil` | Custom TOML sections can be added to extend engine.toml |
 | engine.extraEnv | list | `[]` | Extra environment variables for the Engine container. |
+| engine.features.increasedContextForStreamingNer | bool | `true` | Uses cross-channel context for entity formatting and redaction on streaming audio. Applies to both multichannel and single-channel (mono) streams. Set to `false` to restore the legacy streaming NER path. Requires `release-261201` or later; older Engines ignore this setting. |
 | engine.features.streamingNer | bool | `true` | Enables format entity tags on streaming audio *if* a valid NER model is available. |
 | engine.features.useV2LanguageDetection | bool | `false` | Enables use of 36-language detection model. |
 | engine.flux.enabled | bool | `false` | Enables Flux turn-based streaming STT |
