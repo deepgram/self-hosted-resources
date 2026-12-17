@@ -922,6 +922,11 @@ engine:
     # -- Enables format entity tags on streaming audio
     # *if* a valid NER model is available.
     streamingNer: true
+    # -- Uses cross-channel context for entity formatting and redaction
+    # on streaming audio. Applies to both multichannel and single-channel
+    # (mono) streams. Set to `false` to restore the legacy streaming NER path.
+    # Requires `release-261201` or later; older Engines ignore this setting.
+    increasedContextForStreamingNer: true
     # -- Enables use of 36-language detection model.
     useV2LanguageDetection: false
 

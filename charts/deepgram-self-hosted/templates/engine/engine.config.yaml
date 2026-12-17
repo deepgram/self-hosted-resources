@@ -84,6 +84,9 @@ Invoke with (dict "Values" $.Values "type" $type).
       multichannel = true
       language_detection = true
       streaming_ner = {{ $.Values.engine.features.streamingNer }}
+      {{- /* Absent on `helm upgrade --reuse-values` from charts before this key existed: use the chart default. */}}
+      {{- $increasedContextNer := $.Values.engine.features.increasedContextForStreamingNer }}
+      increased_context_for_streaming_ner = {{ if kindIs "invalid" $increasedContextNer }}true{{ else }}{{ $increasedContextNer }}{{ end }}
       use_v2_language_detection = {{ $.Values.engine.features.useV2LanguageDetection }}
 
     [flux]

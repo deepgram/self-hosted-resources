@@ -54,6 +54,9 @@ multichannel = true # or false
 language_detection = true # or false
 ### Enables streaming entity formatting *if* a valid NER model is available
 streaming_ner = true # or false
+### Uses cross-channel context for streaming entity formatting and redaction (multichannel and mono streams).
+### Set to false to restore the legacy streaming NER behavior.
+increased_context_for_streaming_ner = true # or false
 
 ### Enable Flux turn-based streaming STT
 [flux]
