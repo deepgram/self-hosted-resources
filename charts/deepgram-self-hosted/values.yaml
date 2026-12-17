@@ -1609,10 +1609,10 @@ fluxTts:
   # with your Deepgram Account Representative before deploying.
   uuid: ""
 
-  # -- Deprecated. Engine `release-261201` or later loads the newest watermarker
+  # -- Deprecated. Engine `release-261216` or later loads the newest watermarker
   # model delivered with the Flux TTS model bundle, ignores this setting, and logs a
   # warning if it is set. Leave empty unless you run an Engine release before
-  # `release-261201`, which requires the UUID of the watermarker model.
+  # `release-261216`, which requires the UUID of the watermarker model.
   watermarkerUuid: ""
 
   # -- UUID of the text normalization tagger model, for Flux TTS models that use one.

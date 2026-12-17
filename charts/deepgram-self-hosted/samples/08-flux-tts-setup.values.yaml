@@ -1,10 +1,10 @@
 # Sample Helm values for a Flux TTS deployment
 #
 # Flux TTS is Deepgram's streaming-first speech synthesis model, served on the
-# `/v2/speak` endpoint. It requires container images from `release-261201` or later.
+# `/v2/speak` endpoint. It requires container images from `release-261216` or later.
 #
 # Request the Flux TTS model from your Deepgram Account Representative. Engine
-# `release-261201` or later loads the newest watermarker model delivered with it, so
+# `release-261216` or later loads the newest watermarker model delivered with it, so
 # you do not set a watermarker UUID. If you already run Flux TTS, download the new
 # watermarker model file (`watermarker.<uuid>.dgv2`) into your models volume BEFORE
 # upgrading Engine: the watermarker you have now cannot be loaded by that release, and

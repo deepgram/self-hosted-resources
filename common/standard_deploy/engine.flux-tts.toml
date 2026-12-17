@@ -79,10 +79,10 @@ enabled = true
 ### UUID of the Flux TTS model package. Required when `enabled = true`.
 ### Obtain this value from your Deepgram Account Representative.
 uuid = "f94b1bd5-5f6d-4e41-bbda-b326273386c0"
-### Deprecated. Engine `release-261201` or later loads the newest watermarker model
+### Deprecated. Engine `release-261216` or later loads the newest watermarker model
 ### delivered with the Flux TTS model bundle, ignores this setting, and logs a
 ### warning if it is set. Leave it commented out unless you run an Engine release
-### before `release-261201`, which still requires the UUID of the watermarker model.
+### before `release-261216`, which still requires the UUID of the watermarker model.
 # watermarker_uuid = ""
 ### UUID of the text normalization tagger model, for Flux TTS models that use one.
 ### Leave commented out unless your Deepgram Account Representative provides a
