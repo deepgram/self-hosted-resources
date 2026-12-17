@@ -62,7 +62,7 @@ global:
 
 api:
   image:
-    tag: release-261201
+    tag: release-261216
 
   features:
     # Expose Flux TTS on the `/v2/speak` endpoint.
@@ -80,7 +80,7 @@ api:
 
 engine:
   image:
-    tag: release-261201
+    tag: release-261216
 
   # Flux TTS uses a single GPU per Engine pod. See the note at the top of this file.
   #
@@ -167,7 +167,7 @@ licenseProxy:
   keepUpstreamServerAsBackup: true
 
   image:
-    tag: release-261201
+    tag: release-261216
 
 # Monitoring configuration
 # Enable Prometheus stack for metrics collection

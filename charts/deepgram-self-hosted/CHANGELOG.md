@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+## [0.51.0] - 2026-12-16
+
 ### Upgrade Required
 
 - **Existing Aura-1, Aura-2, and Flux TTS deployments need the new watermarker model file before upgrading to `release-261216`.** Engine `release-261216` loads the newest watermarker model on the models volume, and ignores `watermarker_uuid`. It loads only the new single-file watermarker package, so the watermarker you already have is not enough. The previously delivered Flux TTS watermarker `2c4e7068-5d1d-4425-a207-b2f221fabe79` uses an older embedder format (`.pt`) that this release cannot load. Engine also now watermarks Aura-1 and Aura-2, so they need a watermarker too. With `fluxTts.enabled: true` or `aura2` configured, and no loadable new watermarker file on the volume, the Engine pod fails at startup and crash-loops. An Engine serving Aura-1 starts, but every Aura-1 request fails, unless `tts = true` is set under `[preload_models]` in the Engine configuration, in which case it also fails at startup. Download the new watermarker model file (`watermarker.<uuid>.dgv2` for Flux TTS; `.dg` or `.dgv2` for Aura-1 and Aura-2, matching the format of your other Aura model files) into your models volume before you change the image tag, using the model links from your Deepgram Account Representative. Keep the old file in place if you might roll back to an earlier release. Deployments that do not use TTS are unaffected. No chart values change.
@@ -20,6 +22,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Added `engine.modelManager.volumes.aws.efs.storageAnnotations` and `engine.modelManager.volumes.aws.efs.jobAnnotations`. `storageAnnotations` are added to the EFS StorageClass, PersistentVolume, and PersistentVolumeClaim. `jobAnnotations` are added to the model download Job's Helm hook annotations and override them when a key matches. Both default to empty, so existing deployments are unaffected.
 - Added the `10-aws-argocd.values.yaml` sample for deploying with Argo CD. Argo CD runs the model download Job's Helm `post-install`/`post-upgrade` hook as a PostSync hook, after workloads are healthy, so on an empty volume Engine can wait on models that are never downloaded. The sample uses these annotations to make the Job an Argo CD Sync hook and orders storage, the download Job, and workloads with sync waves.
 - Added `fluxTts.taggerMaxBatchSize`, rendered as `tagger_max_batch_size` under `[flux_tts]` in the Engine configuration when both it and `fluxTts.taggerUuid` are set. It sets the widest batch the text normalization tagger assembles; Engine defaults to 8, and matching `fluxTts.maxBatchSize` is a reasonable starting point. Requires `release-261110` or later. Defaults to empty, which renders nothing.
+
+### Changed
+
+- Updated default container tags to the December 2026 release (`release-261216`). Refer to the [main Deepgram changelog](https://developers.deepgram.com/changelog/self-hosted-changelog#deepgram-self-hosted-december-2026-release-261216) for additional details.
 
 ## [0.50.0] - 2026-12-01
 
@@ -648,7 +654,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Initial implementation of the Helm chart.
 
-[unreleased]: https://github.com/deepgram/self-hosted-resources/compare/deepgram-self-hosted-0.50.0...HEAD
+[unreleased]: https://github.com/deepgram/self-hosted-resources/compare/deepgram-self-hosted-0.51.0...HEAD
+[0.51.0]: https://github.com/deepgram/self-hosted-resources/compare/deepgram-self-hosted-0.50.0...deepgram-self-hosted-0.51.0
 [0.50.0]: https://github.com/deepgram/self-hosted-resources/compare/deepgram-self-hosted-0.49.0...deepgram-self-hosted-0.50.0
 [0.49.0]: https://github.com/deepgram/self-hosted-resources/compare/deepgram-self-hosted-0.48.0...deepgram-self-hosted-0.49.0
 [0.48.0]: https://github.com/deepgram/self-hosted-resources/compare/deepgram-self-hosted-0.47.0...deepgram-self-hosted-0.48.0
