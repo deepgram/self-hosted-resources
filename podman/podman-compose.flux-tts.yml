@@ -71,7 +71,7 @@ services:
     # The path on the right of the colon ':' is an in-container path.
     volumes:
       # In-container models path below must match the one specified in the Engine configuration file. The default location is "/models"
-      # This directory must contain both the Flux TTS model and the watermarker model (`watermarker.<uuid>.dgv2`).
+      # This directory must contain both the Flux TTS model and the watermarker model (`watermarker.cade16db.dgv2`).
       # Engine will not start Flux TTS without the watermarker. Requires `release-261001` or later.
       # Engine `release-261216` or later loads only the newest watermarker model and cannot load
       # the one delivered for earlier releases. Download the new one before upgrading Engine.
