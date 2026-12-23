@@ -30,6 +30,12 @@ fetch_conn_timeout = "1s"
 ### How long to wait for a response to a fetch URL.
 fetch_timeout = "60s"
 
+### Connect only to public addresses for callback URLs (sanitize_callbacks) and
+### `{"url": ...}` request bodies (sanitize_downloads); any other URL gets a 400.
+### Set to false to allow your own network. Default true (false up to release-261201).
+# sanitize_callbacks = true
+# sanitize_downloads = true
+
 ### End-to-end limit on a pre-recorded (/v1/listen) request without a callback,
 ### after which the API returns 504. Also the timeout on each attempt of a
 ### pre-recorded transcription or text intelligence request the API sends to an
