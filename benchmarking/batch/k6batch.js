@@ -110,7 +110,7 @@ scenarios.forEach(scenario => {
     const suffix = scenario.toString().padStart(2, '0');
     const counter_503 = new Counter(`count_503_${suffix}VU`);
     const counter_200 = new Counter(`count_200_${suffix}VU`);
-    const counter_other_code = new Counter(`count_200_${suffix}VU`);
+    const counter_other_code = new Counter(`count_other_${suffix}VU`);
     metrics_per_scenario[`concurrent_${scenario}`] = [counter_503, counter_200, counter_other_code];
 });
 
@@ -120,7 +120,6 @@ export default function () {
     const audioFile = http.file(audio);
 
     const res = http.post(endpoint, audioFile.data);
-    const body = JSON.parse(res.body);
     if (res.status != 200){
         console.log("Response error", res.status_text);
         if (res.status == 503) {
@@ -128,9 +127,12 @@ export default function () {
         } else {
             metrics_per_scenario[__ENV.SCENARIO_NAME][2].add(1); // not 503 or 200
         }
-    } else if (body.results.channels[0].alternatives[0].transcript === "") {
-        throw new Error("Got empty transcript in response, something is broken.");
     } else {
+        // Error responses are not always JSON, so only a 200 is parsed
+        const body = JSON.parse(res.body);
+        if (body.results.channels[0].alternatives[0].transcript === "") {
+            throw new Error("Got empty transcript in response, something is broken.");
+        }
         throughput.add(duration*1000);
         metrics_per_scenario[__ENV.SCENARIO_NAME][1].add(1); // 200
     }
