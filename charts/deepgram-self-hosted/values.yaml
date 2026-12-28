@@ -726,7 +726,7 @@ engine:
       # Example: ["/sbin/ldconfig"]
       command: []
     # -- Optional Kubernetes preStop handler for the Engine container. A short delay can allow endpoint changes to propagate before shutdown. The hook counts toward global.outstandingRequestGracePeriod.
-    # On clusters supporting native sleep, set `preStop: {sleep: {seconds: 10}}`.
+    # Native sleep is enabled by default on Kubernetes 1.30 and later. For example, set `preStop: {sleep: {seconds: 10}}`.
     preStop: {}
 
   serviceAccount:

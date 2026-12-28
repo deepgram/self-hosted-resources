@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+### Added
+
+- Added `engine.lifecycle.preStop`, an optional Kubernetes handler that can delay Engine shutdown while endpoint changes propagate. It defaults to empty and runs within `global.outstandingRequestGracePeriod`.
+
 ## [0.51.0] - 2026-12-16
 
 ### Upgrade Required
