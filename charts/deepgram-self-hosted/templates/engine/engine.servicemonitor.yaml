@@ -22,6 +22,6 @@ spec:
   endpoints:
     - port: metrics
       path: /metrics
-      interval: {{ .interval | default "30s" | quote }}
+      interval: {{ .interval | default "15s" | quote }}
 {{- end }}
 {{- end }}
