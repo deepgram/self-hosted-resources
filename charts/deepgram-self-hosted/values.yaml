@@ -572,6 +572,21 @@ engine:
     # @default -- ``
     externalTrafficPolicy: ""
 
+  serviceMonitor:
+    # -- Create a ServiceMonitor for Engine metrics. Requires the Prometheus Operator
+    # ServiceMonitor CRD. The bundled Prometheus stack already scrapes Engine through
+    # `dg_engine_metrics`. Its default selector also picks up ServiceMonitors with a
+    # `release` label matching the Helm release name, which would duplicate scrapes.
+    enabled: false
+    # -- Namespace for the ServiceMonitor. Defaults to the release namespace.
+    # Engine Services are always discovered in the release namespace.
+    namespace: ""
+    # -- How often Prometheus scrapes Engine metrics. Use 15s or less to keep
+    # `engine_estimated_stream_capacity` valid.
+    interval: 15s
+    # -- Labels for Prometheus to select the ServiceMonitor, such as `release: prometheus`.
+    additionalLabels: {}
+
   updateStrategy:
     rollingUpdate:
       # -- The maximum number of Engine pods, relative to the number of replicas,

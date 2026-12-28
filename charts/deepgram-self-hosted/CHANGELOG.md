@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## Unreleased
 
+### Added
+
+- Set `engine.serviceMonitor.enabled` to `true` to discover Engine metrics with an existing Prometheus Operator installation. The ServiceMonitor is disabled by default and supports a custom namespace, scrape interval, and labels.
+
 ## [0.51.0] - 2026-12-16
 
 ### Upgrade Required

@@ -1,0 +1,27 @@
+{{- with .Values.engine.serviceMonitor }}
+{{- if .enabled }}
+{{- $labels := include "deepgram-self-hosted.labels" $ | fromYaml }}
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: {{ $.Values.engine.namePrefix }}-metrics-{{ $.Release.Namespace }}
+  namespace: {{ .namespace | default $.Release.Namespace | quote }}
+  labels:
+    {{- range $key, $value := mergeOverwrite $labels ($.Values.engine.additionalLabels | default dict) (.additionalLabels | default dict) }}
+    {{ $key }}: {{ $value | quote }}
+    {{- end }}
+spec:
+  namespaceSelector:
+    matchNames:
+      - {{ $.Release.Namespace | quote }}
+  selector:
+    matchLabels:
+      app: {{ $.Values.engine.namePrefix | quote }}
+      {{ include "deepgram-self-hosted.selectorLabels" $ }}
+  # The internal Services share these labels but only expose the primary port.
+  endpoints:
+    - port: metrics
+      path: /metrics
+      interval: {{ .interval | default "15s" | quote }}
+{{- end }}
+{{- end }}
