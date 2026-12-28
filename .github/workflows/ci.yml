@@ -61,6 +61,27 @@ jobs:
           render renders "azure files volume"    $SECRET --set engine.modelManager.volumes.azure.files.enabled=true --set 'engine.modelManager.volumes.azure.files.storageClass.mountOptions={nconnect=4}'
           render renders "azure files existing storage class" $SECRET --set engine.modelManager.volumes.azure.files.enabled=true --set engine.modelManager.volumes.azure.files.storageClass.create=false --set engine.modelManager.volumes.azure.files.storageClass.name=azurefile-csi-premium
 
+          echo "Engine lifecycle hooks:"
+          check_lifecycle() {
+            local name=$1 check=$2 manifest
+            shift 2
+            if manifest=$(helm template ci "$CHART" $SECRET $VOL --show-only templates/engine/engine.deployment.yaml "$@") &&
+              yq -e ".spec.template.spec.containers[0] | ($check)" <<< "$manifest" >/dev/null; then
+              echo "  ok    $name"
+            else
+              echo "  FAIL  $name"
+              failed=1
+            fi
+          }
+          check_lifecycle "no hooks by default" 'has("lifecycle") == false'
+          check_lifecycle "no lifecycle in reused values" 'has("lifecycle") == false' --set engine.lifecycle=null
+          check_lifecycle "postStart only" '.lifecycle.postStart.exec.command[0] == "/sbin/ldconfig" and .lifecycle.preStop == null' \
+            --set 'engine.lifecycle.postStart.command[0]=/sbin/ldconfig' --set engine.lifecycle.preStop=null
+          check_lifecycle "preStop only" '.lifecycle.preStop.sleep.seconds == 10 and .lifecycle.postStart == null' \
+            --set engine.lifecycle.preStop.sleep.seconds=10
+          check_lifecycle "both hooks" '.lifecycle.preStop.sleep.seconds == 10 and .lifecycle.postStart.exec.command[0] == "/sbin/ldconfig"' \
+            --set 'engine.lifecycle.postStart.command[0]=/sbin/ldconfig' --set engine.lifecycle.preStop.sleep.seconds=10
+
           # Values from a release created by an older chart do not contain keys
           # added since, and `helm upgrade --reuse-values` ignores the new
           # chart's defaults.

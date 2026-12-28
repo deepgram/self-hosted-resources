@@ -108,11 +108,19 @@ spec:
         {{- end }}
         image: {{ $.Values.engine.image.path }}:{{ $.Values.engine.image.tag }}
         imagePullPolicy: {{ $.Values.engine.image.pullPolicy }}
-        {{- if gt (len $.Values.engine.lifecycle.postStart.command) 0 }}
+        {{- $lifecycle := $.Values.engine.lifecycle | default dict }}
+        {{- $command := ($lifecycle.postStart | default dict).command }}
+        {{- if or $command $lifecycle.preStop }}
         lifecycle:
+          {{- with $command }}
           postStart:
             exec:
-              command: {{ toJson $.Values.engine.lifecycle.postStart.command }}
+              command: {{ toJson . }}
+          {{- end }}
+          {{- with $lifecycle.preStop }}
+          preStop:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
         {{- end }}
         envFrom:
         {{- if not $.Values.billing.enabled }}
