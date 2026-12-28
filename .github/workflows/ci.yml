@@ -53,6 +53,8 @@ jobs:
 
           echo "Deployment shapes:"
           render renders "defaults"              $SECRET $VOL
+          render renders "engine ServiceMonitor" $SECRET $VOL --set engine.serviceMonitor.enabled=true --show-only templates/engine/engine.servicemonitor.yaml
+          render renders "agent ServiceMonitor"  -f $CHART/samples/05-voice-agent-aws.values.yaml --set engine.serviceMonitor.enabled=true --set engine.serviceMonitor.namespace=monitoring --set engine.serviceMonitor.additionalLabels.release=prometheus --show-only templates/engine/engine.servicemonitor.yaml
           render renders "license proxy"         $SECRET $VOL --set licenseProxy.enabled=true
           render renders "fips enabled"          $SECRET $VOL --set licenseProxy.enabled=true --set global.fips.enabled=true $FIPS_TAGS
           render renders "fips disabled"         $SECRET $VOL --set global.fips.enabled=false
@@ -68,6 +70,7 @@ jobs:
           render renders "newer keys absent"     $SECRET $VOL \
             --set global.fips=null --set fluxTts=null \
             --set api.features.speakV2=null --set api.features.speakV2Streaming=null
+          render renders "ServiceMonitor key absent" $SECRET $VOL --set engine.serviceMonitor=null
           render renders "azure files key absent" $SECRET $VOL --set engine.modelManager.volumes.azure=null
           render renders "efs annotation keys absent" -f $CHART/samples/01-basic-setup-aws.values.yaml --set engine.modelManager.volumes.aws.efs.storageAnnotations=null --set engine.modelManager.volumes.aws.efs.jobAnnotations=null
 
