@@ -61,6 +61,18 @@ jobs:
           render renders "azure files volume"    $SECRET --set engine.modelManager.volumes.azure.files.enabled=true --set 'engine.modelManager.volumes.azure.files.storageClass.mountOptions={nconnect=4}'
           render renders "azure files existing storage class" $SECRET --set engine.modelManager.volumes.azure.files.enabled=true --set engine.modelManager.volumes.azure.files.storageClass.create=false --set engine.modelManager.volumes.azure.files.storageClass.name=azurefile-csi-premium
 
+          echo "Engine lifecycle hooks:"
+          engine_manifest() {
+            helm template ci "$CHART" $SECRET $VOL --show-only templates/engine/engine.deployment.yaml "$@"
+          }
+          manifest=$(engine_manifest --set engine.lifecycle.preStop.sleep.seconds=10)
+          grep -A2 'preStop:' <<< "$manifest" | grep -q 'seconds: 10$'
+          manifest=$(engine_manifest --set 'engine.lifecycle.postStart.command[0]=/sbin/ldconfig' \
+            --set engine.lifecycle.preStop.sleep.seconds=10)
+          grep -A2 'postStart:' <<< "$manifest" | grep -q '/sbin/ldconfig'
+          grep -A2 'preStop:' <<< "$manifest" | grep -q 'seconds: 10$'
+          test "$(grep -c 'lifecycle:' <<< "$manifest")" -eq 1
+
           # Values from a release created by an older chart do not contain keys
           # added since, and `helm upgrade --reuse-values` ignores the new
           # chart's defaults.

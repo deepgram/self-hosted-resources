@@ -418,6 +418,7 @@ If you encounter issues while deploying or using Deepgram, consider the followin
 | engine.image.tag | string | `"release-261216"` | tag defines which Deepgram release to use for Engine containers |
 | engine.lifecycle | object | `` | Configuration for container lifecycle hooks |
 | engine.lifecycle.postStart.command | list | `[]` | Command to execute in a postStart hook. Leave empty to disable. Example: ["/sbin/ldconfig"] |
+| engine.lifecycle.preStop | object | `{}` | Optional Kubernetes preStop handler for the Engine container. A short delay can allow endpoint changes to propagate before shutdown. The hook counts toward global.outstandingRequestGracePeriod. On clusters supporting native sleep, set `preStop: {sleep: {seconds: 10}}`. |
 | engine.livenessProbe | object | `` | Liveness probe customization for Engine pods. |
 | engine.logFormat | string | `""` | [Log output format](https://developers.deepgram.com/docs/log-formats) for the Engine container. One of `full`, `compact`, `pretty`, or `json`. Leave empty to use the container's own default (`full`). |
 | engine.metricsServer | object | `` | metricsServer exposes an endpoint on each Engine container for reporting inference-specific system metrics. See https://developers.deepgram.com/docs/metrics-guide#deepgram-engine for more details. |
